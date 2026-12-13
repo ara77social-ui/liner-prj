@@ -153,6 +153,7 @@ if(ANDROID)
             horizon_rhi_vulkan
             game-activity::game-activity_static
             android
+            nativewindow
             log
             dl
     )
