@@ -424,10 +424,12 @@ void VkContext::LogCapabilities() const {
             m_caps.supportsAttachmentVRS ? "YES" : "NO");
     HM_LOGI(" Hardware Ray Query : %s",
             m_caps.supportsRayQuery ? "SUPPORTED (Ultra Tier Ready)" : "UNAVAILABLE");
-    HM_LOGI(" Active Profile     : %s (Scale=%.2fx, Target=%.0f FPS, VRS=%s, RayQuery=%s, Present=%s)",
+    HM_LOGI(" Active Profile     : %s (Scale=%.2fx DRS=%s, Target=%.0f FPS, FG=%s, VRS=%s, RQ=%s, Present=%s)",
             m_profile.name,
             m_profile.internalResolutionScale,
+            m_profile.enableDynamicResolution ? "ON" : "OFF",
             m_profile.targetFps,
+            (m_profile.frameGenMode != FrameGenMode::Disabled) ? "MV60to120" : "OFF",
             m_profile.enablePipelineVRS ? "ON" : "OFF",
             m_profile.enableRayQueryReflections ? "ON" : "OFF",
             m_profile.preferFifoPresent ? "FIFO" : "MAILBOX");
