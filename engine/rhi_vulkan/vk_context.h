@@ -7,33 +7,12 @@
 #include <vk_mem_alloc.h>
 
 #include "core/types.h"
+#include "rhi_vulkan/graphics_profile.h"
 
 struct ANativeWindow;
 struct AAssetManager;
 
 namespace hm::rhi {
-
-struct DeviceCapabilities {
-    char deviceName[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE]{};
-    const char* vendorName = "Unknown";
-    u32 vendorId = 0;
-    u32 driverVersion = 0;
-    u32 apiVersion = 0;
-
-    bool supportsVulkan13 = false;
-    bool supportsLazyAllocation = false;
-    bool isLikelyTBDR = false;
-    bool supportsVRS = false;
-    bool supportsPipelineVRS = false;
-    bool supportsAttachmentVRS = false;
-    bool supportsRayQuery = false;
-    bool supportsFloat16 = false;
-    bool supportsASTC_LDR = false;
-
-    u32 maxColorAttachments = 0;
-    u32 maxInputAttachments = 0;
-    u32 maxPushConstantsSize = 0;
-};
 
 class VkContext {
 public:
@@ -57,6 +36,7 @@ public:
 
     bool IsReady() const { return m_initialized && m_swapchain != VK_NULL_HANDLE; }
     const DeviceCapabilities& GetCapabilities() const { return m_caps; }
+    const GraphicsProfile& GetGraphicsProfile() const { return m_profile; }
     VkExtent2D GetSwapchainExtent() const { return m_swapchainExtent; }
 
     void LogCapabilities() const;
@@ -132,6 +112,7 @@ private:
     u32 m_currentFrame = 0;
 
     DeviceCapabilities m_caps{};
+    GraphicsProfile m_profile{};
 };
 
 }  // namespace hm::rhi

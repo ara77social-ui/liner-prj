@@ -302,6 +302,7 @@ bool VkContext::SelectPhysicalDevice() {
                 m_physicalDevice = candidate;
                 m_graphicsQueueFamily = i;
                 QueryCapabilities(candidate);
+                m_profile = SelectOptimalGraphicsProfile(m_caps);
                 return true;
             }
         }
@@ -423,6 +424,13 @@ void VkContext::LogCapabilities() const {
             m_caps.supportsAttachmentVRS ? "YES" : "NO");
     HM_LOGI(" Hardware Ray Query : %s",
             m_caps.supportsRayQuery ? "SUPPORTED (Ultra Tier Ready)" : "UNAVAILABLE");
+    HM_LOGI(" Active Profile     : %s (Scale=%.2fx, Target=%.0f FPS, VRS=%s, RayQuery=%s, Present=%s)",
+            m_profile.name,
+            m_profile.internalResolutionScale,
+            m_profile.targetFps,
+            m_profile.enablePipelineVRS ? "ON" : "OFF",
+            m_profile.enableRayQueryReflections ? "ON" : "OFF",
+            m_profile.preferFifoPresent ? "FIFO" : "MAILBOX");
     HM_LOGI("============================================================");
 }
 
@@ -574,12 +582,14 @@ bool VkContext::CreateSwapchain() {
     vkGetPhysicalDeviceSurfacePresentModesKHR(
         m_physicalDevice, m_surface, &presentModeCount, presentModes.data());
 
-    // Prefer MAILBOX for lowest latency without tearing if available; otherwise guaranteed FIFO
+    // Deterministic present mode: FIFO for thermal-safe gameplay pacing; MAILBOX only for uncapped benchmarks
     VkPresentModeKHR chosenPresentMode = VK_PRESENT_MODE_FIFO_KHR;
-    for (VkPresentModeKHR mode : presentModes) {
-        if (mode == VK_PRESENT_MODE_MAILBOX_KHR) {
-            chosenPresentMode = VK_PRESENT_MODE_MAILBOX_KHR;
-            break;
+    if (!m_profile.preferFifoPresent) {
+        for (VkPresentModeKHR mode : presentModes) {
+            if (mode == VK_PRESENT_MODE_MAILBOX_KHR) {
+                chosenPresentMode = VK_PRESENT_MODE_MAILBOX_KHR;
+                break;
+            }
         }
     }
 

@@ -102,6 +102,9 @@ add_library(horizon_core INTERFACE)
 target_include_directories(horizon_core INTERFACE
     "${CMAKE_CURRENT_SOURCE_DIR}/engine"
 )
+target_link_libraries(horizon_core INTERFACE
+    horizon_third_party
+)
 
 # ------------------------------------------------------------------------------
 # Engine Vulkan 1.3 RHI Module (-fno-exceptions, -fno-rtti)
@@ -109,6 +112,7 @@ target_include_directories(horizon_core INTERFACE
 add_library(horizon_rhi_vulkan STATIC
     "${volk_SOURCE_DIR}/volk.c"
     engine/rhi_vulkan/vma_impl.cpp
+    engine/rhi_vulkan/graphics_profile.h
     engine/rhi_vulkan/vk_context.h
     engine/rhi_vulkan/vk_context.cpp
 )
