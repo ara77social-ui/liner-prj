@@ -103,8 +103,8 @@ extern "C" void android_main(android_app* app) {
     // Sanity-verify EnTT ECS + GLM NEON compilation under -fno-exceptions -fno-rtti
     const entt::entity probeEntity = state.ecsRegistry.create();
     state.ecsRegistry.emplace<TransformTag>(probeEntity, glm::vec3{0.0f, 1.0f, 0.0f});
-    HM_LOGI("EnTT ECS & GLM NEON initialized (active entities: %zu).",
-            static_cast<hm::usize>(state.ecsRegistry.storage<entt::entity>().in_use()));
+    HM_LOGI("EnTT ECS & GLM NEON initialized (active probe entities: %zu).",
+            static_cast<hm::usize>(state.ecsRegistry.view<TransformTag>().size()));
 
     using Clock = std::chrono::steady_clock;
     const auto startTime = Clock::now();

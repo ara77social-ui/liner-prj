@@ -64,12 +64,13 @@ FetchContent_Declare(
     GIT_SHALLOW    TRUE
 )
 
-# Populate source trees without pulling unnecessary upstream subproject targets
-FetchContent_MakeAvailable(vulkan_headers)
-FetchContent_Populate(volk)
-FetchContent_Populate(vma)
-FetchContent_Populate(glm)
-FetchContent_Populate(entt)
+# Populate source trees safely (idempotent across CMake re-configures)
+foreach(_dep IN ITEMS vulkan_headers volk vma glm entt)
+    FetchContent_GetProperties(${_dep})
+    if(NOT ${_dep}_POPULATED)
+        FetchContent_Populate(${_dep})
+    endif()
+endforeach()
 
 # ------------------------------------------------------------------------------
 # Interface Targets for Header-Only Third-Party Libraries
