@@ -1,0 +1,6 @@
+{
+  "name": "محیط ساخت اندروید گودو",
+  "description": "محیط آماده موتور بازی‌سازی Godot 4.8 به همراه Android SDK، OpenJDK 17 و قالب‌های خروجی اندروید برای ساخت و دریافت مستقیم فایل APK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
